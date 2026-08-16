@@ -1114,56 +1114,25 @@ static stock SG_PlayInterfaceSound(playerid, soundid)
 
 static stock SG_PreloadAnimationLibraries(playerid)
 {
-    #if defined SHELLGAME_DISABLE_DEFAULT_EXIT_ANIMATIONS \
-        && defined SHELLGAME_DISABLE_DEFAULT_SHUFFLE_ANIMATIONS
+    #if defined SHELLGAME_DISABLE_DEFAULT_EXIT_ANIMATIONS
         #pragma unused playerid
     #else
         if (!IsPlayerConnected(playerid))
         {
             return;
         }
-
-        // Dynamic actor animations require every viewer to preload the library.
-        #if !defined SHELLGAME_DISABLE_DEFAULT_EXIT_ANIMATIONS
-            ApplyAnimation(
-                playerid,
-                SHELLGAME_EXIT_ANIM_LIBRARY,
-                "null",
-                SHELLGAME_EXIT_ANIM_DELTA,
-                false,
-                false,
-                false,
-                false,
-                0,
-                SYNC_NONE
-            );
-        #endif
-
-        #if !defined SHELLGAME_DISABLE_DEFAULT_SHUFFLE_ANIMATIONS
-            #if !defined SHELLGAME_DISABLE_DEFAULT_EXIT_ANIMATIONS
-                if (strcmp(
-                    SHELLGAME_SHUFFLE_ANIM_LIBRARY,
-                    SHELLGAME_EXIT_ANIM_LIBRARY,
-                    true
-                ))
-                {
-            #endif
-                    ApplyAnimation(
-                        playerid,
-                        SHELLGAME_SHUFFLE_ANIM_LIBRARY,
-                        "null",
-                        SHELLGAME_SHUFFLE_ANIM_DELTA,
-                        false,
-                        false,
-                        false,
-                        false,
-                        0,
-                        SYNC_NONE
-                    );
-            #if !defined SHELLGAME_DISABLE_DEFAULT_EXIT_ANIMATIONS
-                }
-            #endif
-        #endif
+        ApplyAnimation(
+            playerid,
+            SHELLGAME_EXIT_ANIM_LIBRARY,
+            "null",
+            SHELLGAME_EXIT_ANIM_DELTA,
+            false,
+            false,
+            false,
+            false,
+            0,
+            SYNC_NONE
+        );
     #endif
 }
 
@@ -1196,7 +1165,6 @@ static stock SG_ApplyExitAnimations(
                 SYNC_ALL
             );
         }
-
         if (animateDealer
             && ShellGame_IsValidTable(tableid)
             && sgTables[tableid][sgTableDealer] != SG_INVALID_ACTOR
