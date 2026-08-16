@@ -1713,7 +1713,8 @@ static stock SG_SetPlayerTableFacing(playerid, tableid)
 {
     if (IsPlayerConnected(playerid) && ShellGame_IsValidTable(tableid))
     {
-        SetPlayerFacingAngle(playerid, sgTables[tableid][sgTableAngle]);
+        // Table-local forward points away from the player position.
+        SetPlayerFacingAngle(playerid, sgTables[tableid][sgTableAngle] + 180.0);
     }
 }
 
