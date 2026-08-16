@@ -1709,6 +1709,14 @@ static stock SG_RestorePlayer(playerid)
     }
 }
 
+static stock SG_SetPlayerTableFacing(playerid, tableid)
+{
+    if (IsPlayerConnected(playerid) && ShellGame_IsValidTable(tableid))
+    {
+        SetPlayerFacingAngle(playerid, sgTables[tableid][sgTableAngle]);
+    }
+}
+
 static stock bool:SG_SetGameCamera(playerid)
 {
     #if defined SHELLGAME_DISABLE_DEFAULT_PRESENTATION
@@ -1815,6 +1823,7 @@ static stock SG_EndSession(playerid, E_SHELLGAME_END_REASON:reason, bool:refundS
     }
     SG_HideStatus(playerid);
     SG_RestorePlayer(playerid);
+    SG_SetPlayerTableFacing(playerid, tableid);
     SG_ApplyExitAnimations(playerid, tableid, animatePlayer, animateDealer);
 
     sgPlayers[playerid][sgPlayerState] = SHELLGAME_STATE_NONE;
