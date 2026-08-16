@@ -1,1 +1,3 @@
 * text=auto eol=lf
+*.pwn linguist-language=Pawn
+*.inc linguist-language=Pawn

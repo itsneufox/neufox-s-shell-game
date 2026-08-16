@@ -1,0 +1,8 @@
+{
+  "user": "itsneufox",
+  "repo": "neufox-s-shell-game",
+  "dependencies": [
+    "openmultiplayer/omp-stdlib",
+    "samp-incognito/samp-streamer-plugin"
+  ]
+}
