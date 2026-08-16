@@ -1236,25 +1236,6 @@ static stock SG_ApplyShuffleAnimations(playerid, tableid)
                 sgTables[tableid][sgTableShufflingPlayers] == 0;
             ++sgTables[tableid][sgTableShufflingPlayers];
         }
-        if (sgPlayers[playerid][sgPlayerPresentationOwned]
-            && IsPlayerConnected(playerid)
-            && IsPlayerSpawned(playerid)
-            && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
-        {
-            ApplyAnimation(
-                playerid,
-                SHELLGAME_SHUFFLE_ANIM_LIBRARY,
-                SHELLGAME_SHUFFLE_ANIM_NAME,
-                SHELLGAME_SHUFFLE_ANIM_DELTA,
-                true,
-                false,
-                false,
-                false,
-                SHELLGAME_SHUFFLE_ANIM_TIME,
-                SYNC_ALL
-            );
-        }
-
         if (startDealerAnimation
             && ShellGame_IsValidTable(tableid)
             && !sgTables[tableid][sgTableDestroying]
@@ -1288,14 +1269,6 @@ static stock SG_StopShuffleAnimations(playerid, tableid)
             return;
         }
         sgPlayers[playerid][sgPlayerShuffleAnimationActive] = false;
-
-        if (sgPlayers[playerid][sgPlayerPresentationOwned]
-            && IsPlayerConnected(playerid)
-            && IsPlayerSpawned(playerid)
-            && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
-        {
-            ClearAnimations(playerid, SYNC_ALL);
-        }
 
         new bool:stopDealerAnimation;
         if (ShellGame_IsValidTable(tableid))
