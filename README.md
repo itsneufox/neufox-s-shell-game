@@ -1,5 +1,10 @@
 # Shell Game for open.mp
 
+English | [Português (Brasil)](README.pt-BR.md)
+
+[![open.mp](https://img.shields.io/badge/open.mp-✔-green.svg)](https://www.open.mp/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A reusable shell game include for open.mp gamemodes, powered by Incognito's Streamer.
 
 **[Read the documentation on the wiki](https://github.com/itsneufox/neufox-s-shell-game/wiki)**
@@ -23,7 +28,15 @@ A reusable shell game include for open.mp gamemodes, powered by Incognito's Stre
 
 ## Installation
 
-Copy `shellgame.inc` into your compiler's include path, then include it after open.mp and Streamer:
+With sampctl:
+
+```bash
+sampctl install itsneufox/neufox-s-shell-game
+```
+
+Or copy `shellgame.inc` into your compiler's include path.
+
+Then include it after open.mp and Streamer:
 
 ```pawn
 #include <open.mp>
@@ -31,9 +44,9 @@ Copy `shellgame.inc` into your compiler's include path, then include it after op
 #include <shellgame>
 ```
 
-For table creation, configuration, controls, callbacks, custom economies, and multiplayer notes, continue with the [wiki](https://github.com/itsneufox/neufox-s-shell-game/wiki).
+## Usage
 
-## Documentation
+For table creation, configuration, controls, callbacks, custom economies, and multiplayer notes, continue with the wiki:
 
 - [Wiki home](https://github.com/itsneufox/neufox-s-shell-game/wiki)
 - [API reference](https://github.com/itsneufox/neufox-s-shell-game/wiki/API-Reference)
@@ -41,4 +54,4 @@ For table creation, configuration, controls, callbacks, custom economies, and mu
 
 ## License
 
-See [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
